@@ -123,4 +123,14 @@ The [development notes](docs/development.md) explain how the code is organized, 
 
 X changes its pages often, and a filter or button may break as a result. First, reload the X tab. If you've changed switches in the Lab, reset them too. If the problem remains, the page structure has probably changed: `src/content/x/selectors.ts` is the first place to look.
 
-Perchoir is an independent project and is not affiliated with X.
+## Disclaimer
+
+Perchoir is an unofficial, independent project. It is not affiliated with, endorsed by or sponsored by X Corp. "X" and "Twitter" are trademarks of their respective owners.
+
+It changes how X looks and behaves in your browser, and some features rely on undocumented parts of the site. They may stop working at any time, and X may not approve of them. You use Perchoir at your own risk.
+
+Only download media you have the right to save, and respect the work of the people who made it.
+
+## License
+
+Perchoir is released under the [MIT License](LICENSE).
