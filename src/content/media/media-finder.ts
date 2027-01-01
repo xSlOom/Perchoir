@@ -52,8 +52,10 @@ function isLargeEnough(element: Element): boolean {
 }
 
 export function findAt(x: number, y: number): { element: MediaElement; media: Media } | null {
-    const elements = document
-        .elementsFromPoint(x, y)
+    const stack = document.elementsFromPoint(x, y);
+    const openDialog = stack[0]?.closest(Selectors.DIALOG);
+    const elements = stack
+        .filter(element => !openDialog || openDialog.contains(element))
         .filter(isMediaElement)
         .filter(isLargeEnough);
     for (const element of elements) {

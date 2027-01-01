@@ -42,6 +42,7 @@ export interface InterfaceToggles {
     hideTextless: boolean;
     hideVerifiedReplies: boolean;
     silentFilters: boolean;
+    largeGifs: boolean;
 }
 
 export interface InterfaceSettings extends InterfaceToggles {
@@ -60,7 +61,13 @@ export interface FeatureToggles {
     notes: boolean;
     media: boolean;
     gifs: boolean;
+    gifStars: boolean;
     emojis: boolean;
+}
+
+export interface FavoriteGif {
+    id: string;
+    title: string;
 }
 
 export interface FavoriteEmoji {
@@ -81,6 +88,7 @@ export interface UserSettings extends FeatureToggles {
     allow: string[];
     gifCategories: string[];
     favoriteEmojis: FavoriteEmoji[];
+    favoriteGifs: FavoriteGif[];
     experiments: ExperimentChoices;
 }
 

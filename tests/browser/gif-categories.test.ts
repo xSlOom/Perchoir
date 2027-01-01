@@ -65,6 +65,7 @@ test('changes the GIF categories from the popup', async () => {
         const { settings } = await readStore('settings');
         assert.equal(settings.gifCategories.includes('facepalm'), false);
 
+        await popup.getByLabel('Favorite GIFs').uncheck();
         await popup.getByLabel('GIF categories', { exact: true }).uncheck();
         await page.locator('.perchoir-gifs').waitFor({ state: 'detached' });
         assert.deepEqual(errors, []);

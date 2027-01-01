@@ -95,8 +95,16 @@ export const LEGACY_AVATAR_COLUMN =
 export const MARKED_SIDEBAR = '[data-perchoir-right]';
 export const HIDDEN_ROW = '[data-perchoir-hide]';
 export const ACCOUNT_TAG = '.perchoir-tag';
+export const DIALOG = '[role="dialog"]';
 export const GIF_SEARCH = '[data-testid="gifSearchSearchInput"]';
-export const GIF_CATEGORIES = '.perchoir-gifs';
+export const GIF_WINDOW = `[role="dialog"]:has(${GIF_SEARCH}):not(:has([role="dialog"]))`;
+export const GIF_WINDOW_CLOSE = '[data-testid="app-bar-close"]';
+export const GIF_TIMELINE = '[data-testid="gifSearchTimelineRoot"]';
+export const GIF_IMAGE = '[data-testid="gifSearchGifImage"]';
+export const GIF_BAR = '.perchoir-gifs';
+export const GIF_STAR = '.perchoir-gif-star';
+export const FAVORITE_GIFS = '.perchoir-favorite-gifs';
+export const POST_FILE_INPUT = 'input[data-testid="fileInput"]';
 export const EMOJI_LIST = '#emoji_picker_categories_dom_id';
 export const EMOJI_OPTION = '[role="option"]';
 export const FAVORITE_EMOJIS = '.perchoir-emojis';

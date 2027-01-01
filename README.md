@@ -51,6 +51,8 @@ Hover over an image, GIF or video and a download button appears. Images are save
 
 When you add a GIF to a post, categories such as Happy, Sad, LOL or Party appear under the search box. One click runs the word in X's own GIF search, and you can replace them with your own.
 
+GIFs are also shown larger. Point at one and click its star to find it again under **★ Favorites**, which holds up to 40 of them.
+
 The emoji window gets a row of favorites. Click its pencil, then choose up to 15 emojis you want to keep at hand.
 
 ### Peek behind the curtain
@@ -95,6 +97,7 @@ Most settings apply as soon as you change them. Lab switches are the exception: 
 | Change the layout or text size     | **Feed**                               |
 | Blur or resize media               | **Media and GIFs**                     |
 | Choose my GIF categories           | **Media and GIFs**                     |
+| Keep a GIF for later               | The star on a GIF, in X's GIF window   |
 | Choose my favorite emojis          | The pencil in X's emoji window         |
 | Remove menu items or side panels   | **Menu and columns**                   |
 | Clean up profiles, manage my notes | **Accounts and profiles**              |
@@ -112,6 +115,8 @@ It's worth exporting your settings from time to time. The file contains your set
 Your settings, notes and saved countries stay in your browser. Perchoir has no server, no analytics and no account to create. It asks Chrome for two permissions: `storage`, to remember your settings, and `downloads`, to save media.
 
 Looking up a country sends a request to X from your own session. By default, Perchoir only does this when you click a flag, and never more than 30 times every 15 minutes.
+
+Favorite GIFs are loaded from GIPHY, the service X already uses for its GIF window.
 
 > [!WARNING]
 > There is also an **Automatic** mode that looks up countries as you scroll. It is slow on purpose and off by default, because X does not allow automation: using it could get your account limited or suspended.

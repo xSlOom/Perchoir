@@ -1,6 +1,7 @@
 import type { FontName, UserSettings } from '../../shared/types.ts';
 import * as Css from './css.ts';
 import * as FeedStyles from './feed-styles.ts';
+import * as GifWindowStyles from './gif-window-styles.ts';
 import * as MediaStyles from './media-styles.ts';
 import * as PageStyles from './page-styles.ts';
 
@@ -20,6 +21,7 @@ export function toCss(settings: UserSettings): string {
     return Css.joinRules([
         PageStyles.toCss(settings.ui),
         MediaStyles.toCss(settings.ui),
+        GifWindowStyles.toCss(settings.ui),
         FeedStyles.toCss(settings),
         fontFamily && font(fontFamily)
     ]);

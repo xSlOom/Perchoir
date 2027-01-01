@@ -6,6 +6,7 @@ import * as Store from '../shared/store.ts';
 import type {
     Country,
     FavoriteEmoji,
+    FavoriteGif,
     Note,
     StoredRecord,
     UserSettings
@@ -128,5 +129,15 @@ export async function toggleEmoji(emoji: FavoriteEmoji): Promise<boolean> {
     if (!isKnown && others.length >= Settings.MAX_FAVORITE_EMOJIS) return false;
     const favoriteEmojis = isKnown ? others : [...others, emoji];
     await Store.writeSettings({ ...latest, favoriteEmojis });
+    return true;
+}
+
+export async function toggleGif(gif: FavoriteGif): Promise<boolean> {
+    const latest = await Store.readSettings();
+    const others = latest.favoriteGifs.filter(({ id }) => id !== gif.id);
+    const isKnown = others.length < latest.favoriteGifs.length;
+    if (!isKnown && others.length >= Settings.MAX_FAVORITE_GIFS) return false;
+    const favoriteGifs = isKnown ? others : [gif, ...others];
+    await Store.writeSettings({ ...latest, favoriteGifs });
     return true;
 }

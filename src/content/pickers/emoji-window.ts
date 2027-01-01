@@ -10,23 +10,12 @@ export interface EmojiWindow {
 
 const IMAGE_CODE = /\/emoji\/v2\/svg\/([0-9a-f-]+)\.svg$/;
 const HOVER_EVENTS = ['pointerover', 'mouseover', 'pointermove', 'mousemove'];
-const CHECK_INTERVAL = 50;
-const MAX_CHECKS = 40;
 
 export function find(): EmojiWindow | null {
     const list = document.querySelector<HTMLElement>(Selectors.EMOJI_LIST);
     const root = list?.parentElement;
     const search = root?.querySelector('input');
     return list && root && search ? { root, list, search } : null;
-}
-
-async function waitFor<T>(read: () => T | null): Promise<T | null> {
-    for (let check = 0; check < MAX_CHECKS; check++) {
-        const value = read();
-        if (value) return value;
-        await new Promise(resolve => setTimeout(resolve, CHECK_INTERVAL));
-    }
-    return null;
 }
 
 const findOption = ({ list }: EmojiWindow, name: string): HTMLElement | null =>
@@ -40,7 +29,7 @@ export async function insert(window: EmojiWindow, name: string): Promise<boolean
     }
     const previousSearch = window.search.value;
     NativeWindow.search(window.search, name);
-    const option = await waitFor(() => findOption(window, name));
+    const option = await NativeWindow.waitFor(() => findOption(window, name));
     option?.click();
     NativeWindow.search(window.search, previousSearch);
     return option !== null;
@@ -63,6 +52,6 @@ export async function identify(
             option.dispatchEvent(new MouseEvent(type, { bubbles: true }));
         }
     }
-    const code = await waitFor(() => readPreviewedCode(window, name));
+    const code = await NativeWindow.waitFor(() => readPreviewedCode(window, name));
     return code ? { name, code } : null;
 }

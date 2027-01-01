@@ -1,4 +1,6 @@
 const TRANSPARENT = 'rgba(0, 0, 0, 0)';
+const CHECK_INTERVAL = 50;
+const DEFAULT_MAX_WAIT = 2000;
 
 export function findAncestor(
     element: Element,
@@ -23,4 +25,16 @@ export function matchColors(bar: HTMLElement, search: HTMLInputElement): void {
 export function search(field: HTMLInputElement, text: string): void {
     field.value = text;
     field.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+export async function waitFor<T>(
+    read: () => T | null,
+    maxWait = DEFAULT_MAX_WAIT
+): Promise<T | null> {
+    for (let waited = 0; waited < maxWait; waited += CHECK_INTERVAL) {
+        const value = read();
+        if (value) return value;
+        await new Promise(resolve => setTimeout(resolve, CHECK_INTERVAL));
+    }
+    return null;
 }

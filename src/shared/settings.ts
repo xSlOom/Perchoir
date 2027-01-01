@@ -7,6 +7,7 @@ import * as Values from './values.ts';
 import type {
     AvatarStyle,
     FavoriteEmoji,
+    FavoriteGif,
     FeatureToggles,
     FeedLayout,
     FontName,
@@ -21,6 +22,8 @@ import type {
 const MAX_CSS_LENGTH = 50000;
 const MAX_EMOJI_NAME_LENGTH = 150;
 const EMOJI_CODE = /^[0-9a-f]{2,6}(-[0-9a-f]{2,6}){0,9}$/;
+const GIF_ID = /^\w{1,64}$/;
+const MAX_GIF_TITLE_LENGTH = 200;
 const MAX_GIF_CATEGORY_LENGTH = 30;
 const GIF_CATEGORIES = ['Happy', 'Sad', 'LOL', 'Love', 'Angry', 'Wow', 'Yes', 'No', 'Party'];
 const FONT_NAMES: FontName[] = ['default', 'system', 'serif', 'verdana', 'mono'];
@@ -56,7 +59,8 @@ const INTERFACE_TOGGLES: InterfaceToggles = {
     hideQuotes: false,
     hideTextless: false,
     hideVerifiedReplies: false,
-    silentFilters: false
+    silentFilters: false,
+    largeGifs: true
 };
 const FEATURE_TOGGLES: FeatureToggles = {
     country: true,
@@ -64,11 +68,13 @@ const FEATURE_TOGGLES: FeatureToggles = {
     notes: true,
     media: true,
     gifs: true,
+    gifStars: true,
     emojis: true
 };
 
 export const MAX_GIF_CATEGORIES = 20;
 export const MAX_FAVORITE_EMOJIS = 15;
+export const MAX_FAVORITE_GIFS = 40;
 export const DEFAULT_WIDTH = 600;
 export const DEFAULT_TEXT_SIZE = 100;
 export const DEFAULT_MEDIA_HEIGHT = 700;
@@ -93,6 +99,7 @@ export const DEFAULTS: UserSettings = {
     allow: [],
     gifCategories: GIF_CATEGORIES,
     favoriteEmojis: [],
+    favoriteGifs: [],
     experiments: {}
 };
 
@@ -159,6 +166,19 @@ function sanitizeEmojis(raw: unknown): FavoriteEmoji[] {
     return [...unique.values()].slice(0, MAX_FAVORITE_EMOJIS);
 }
 
+function parseGif(raw: unknown): FavoriteGif | null {
+    const source = Values.asObject(raw);
+    const id = Values.trimmedText(source.id, MAX_GIF_TITLE_LENGTH);
+    const title = Values.trimmedText(source.title, MAX_GIF_TITLE_LENGTH) || 'GIF';
+    return GIF_ID.test(id) ? { id, title } : null;
+}
+
+function sanitizeGifs(raw: unknown): FavoriteGif[] {
+    const gifs = Values.asList(raw).map(parseGif).filter(Values.isPresent);
+    const unique = new Map(gifs.map(gif => [gif.id, gif]));
+    return [...unique.values()].slice(0, MAX_FAVORITE_GIFS);
+}
+
 const sanitizeHandles = (handles: unknown): string[] =>
     [...new Set(Values.asList(handles).map(Handles.normalize).filter(Values.isPresent))].slice(
         0,
@@ -180,6 +200,7 @@ export function sanitize(raw: unknown): UserSettings {
         allow: sanitizeHandles(source.allow),
         gifCategories: sanitizeGifCategories(source.gifCategories),
         favoriteEmojis: sanitizeEmojis(source.favoriteEmojis),
+        favoriteGifs: sanitizeGifs(source.favoriteGifs),
         experiments: Experiments.sanitizeChoices(source.experiments)
     };
 }
