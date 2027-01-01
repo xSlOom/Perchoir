@@ -1,0 +1,35 @@
+{
+    "manifest_version": 3,
+    "name": "Perchoir — X your way",
+    "short_name": "Perchoir",
+    "version": "2.1.0",
+    "description": "Themes, a lighter interface, account countries on demand, notes and filters for X (Twitter).",
+    "minimum_chrome_version": "120",
+    "permissions": ["storage", "downloads"],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "icons": {
+        "16": "icons/16.png",
+        "48": "icons/48.png",
+        "128": "icons/128.png"
+    },
+    "action": {
+        "default_popup": "popup/popup.html",
+        "default_title": "Perchoir"
+    },
+    "content_scripts": [
+        {
+            "matches": ["https://x.com/*", "https://twitter.com/*"],
+            "js": ["page.js"],
+            "run_at": "document_start",
+            "world": "MAIN"
+        },
+        {
+            "matches": ["https://x.com/*", "https://twitter.com/*"],
+            "js": ["content.js"],
+            "css": ["content.css"],
+            "run_at": "document_start"
+        }
+    ]
+}

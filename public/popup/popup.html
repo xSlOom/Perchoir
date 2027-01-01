@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+    <meta charset="utf-8" />
+    <title>Perchoir</title>
+    <link rel="stylesheet" href="popup.css" />
+    <header>
+        <button id="back" type="button" aria-label="Back to overview" hidden>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+        </button>
+        <h1 id="title" tabindex="-1">Perchoir</h1>
+        <span id="status" role="status"></span>
+    </header>
+    <main>
+        <nav id="home" aria-label="Settings"></nav>
+
+        <section id="page-theme" hidden>
+            <div id="themes" role="radiogroup" aria-label="Theme"></div>
+            <p class="hint" id="mode-hint" hidden></p>
+            <label class="line">
+                Font
+                <select id="font">
+                    <option value="default">X’s font</option>
+                    <option value="system">System</option>
+                    <option value="serif">Georgia</option>
+                    <option value="verdana">Verdana</option>
+                    <option value="mono">Monospace</option>
+                </select>
+            </label>
+            <details id="custom">
+                <summary>Create my theme</summary>
+                <div id="colors"></div>
+                <p class="warn" id="contrast" hidden>
+                    Text is hard to read on this background: increase the contrast.
+                </p>
+            </details>
+            <details>
+                <summary>Custom CSS</summary>
+                <textarea
+                    id="css"
+                    spellcheck="false"
+                    aria-label="Custom CSS"
+                    placeholder="article { border-radius: 12px; }"
+                ></textarea>
+                <p class="hint">Only paste CSS from a source you trust.</p>
+            </details>
+        </section>
+
+        <section id="page-feed" hidden>
+            <div id="layouts" class="segments" role="radiogroup" aria-label="Feed layout"></div>
+            <p class="hint" id="layout-hint"></p>
+            <label class="line">
+                Text <input type="range" id="text-size" min="80" max="150" step="5" />
+                <output id="text-size-value" for="text-size"></output>
+            </label>
+            <label class="line">
+                Width <input type="range" id="width" min="600" max="1000" step="20" />
+                <output id="width-value" for="width"></output>
+            </label>
+            <label class="line">
+                Avatars
+                <select id="avatars">
+                    <option value="default">Same as X</option>
+                    <option value="square">Rounded squares</option>
+                    <option value="hidden">Hidden</option>
+                </select>
+            </label>
+            <div id="feed-options" class="group"></div>
+        </section>
+
+        <section id="page-media" hidden>
+            <label class="line">
+                Height <input type="range" id="media-height" min="200" max="700" step="50" />
+                <output id="media-height-value" for="media-height"></output>
+            </label>
+            <label class="line">
+                Corners
+                <select id="media-corners">
+                    <option value="default">Same as X</option>
+                    <option value="square">Square</option>
+                    <option value="round">Extra round</option>
+                </select>
+            </label>
+            <div id="media-options" class="group"></div>
+            <label class="check"><input type="checkbox" id="media" /> Download button</label>
+        </section>
+
+        <section id="page-layout" hidden>
+            <h2>Hide from the left menu</h2>
+            <div id="menu-items" class="columns"></div>
+            <h2>Hide on the right</h2>
+            <div id="sidebar-options"></div>
+            <h2>Hide everywhere</h2>
+            <div id="everywhere-options" class="columns"></div>
+        </section>
+
+        <section id="page-accounts" hidden>
+            <div id="profile-options"></div>
+            <p class="hint indented">
+                No banner, follower counts or suggestions on profile pages.
+            </p>
+            <label class="check"
+                ><input type="checkbox" id="country" /> Account countries</label
+            >
+            <p class="hint indented">
+                Clicking the flag sends a request to X, 30 at most every 15 minutes. It is an
+                estimate, not a nationality.
+            </p>
+            <label class="check indented"
+                ><input type="checkbox" id="auto-country" /> Automatic (experimental)</label
+            >
+            <p class="hint indented" id="auto-country-hint" hidden>
+                At most one on-screen account every 8 s, 300 per day. X does not allow
+                automation: your account may be limited or suspended.
+            </p>
+            <p class="line indented">
+                <span id="known"></span><button id="clear">Clear</button>
+            </p>
+            <label class="check"><input type="checkbox" id="notes" /> Notes and labels</label>
+            <ul id="note-list"></ul>
+        </section>
+
+        <section id="page-filters" hidden>
+            <h2>Hidden posts</h2>
+            <div id="filter-options" class="columns"></div>
+            <h2><label for="words">Hidden words</label></h2>
+            <textarea
+                id="words"
+                class="short"
+                spellcheck="false"
+                placeholder="One word or phrase per line"
+            ></textarea>
+            <h2>Hidden countries</h2>
+            <form id="place-form" class="add">
+                <input
+                    id="place"
+                    list="place-list"
+                    aria-label="Country to hide"
+                    placeholder="e.g. Japan"
+                    autocomplete="off"
+                />
+                <datalist id="place-list"></datalist>
+                <button>Add</button>
+            </form>
+            <ul id="places" class="chips"></ul>
+            <p class="hint">Only for accounts whose country is already saved.</p>
+            <div id="silent-option" class="group"></div>
+            <details id="exceptions">
+                <summary>Accounts to always show</summary>
+                <textarea
+                    id="allow"
+                    class="short"
+                    spellcheck="false"
+                    aria-label="Accounts to always show"
+                    placeholder="One @handle per line"
+                ></textarea>
+            </details>
+        </section>
+
+        <section id="page-lab" hidden>
+            <div id="lab-tabs" class="segments" role="radiogroup" aria-label="Displayed flags">
+                <label
+                    ><input type="radio" name="lab-tab" value="useful" checked /><span
+                        >Useful</span
+                    ></label
+                >
+                <label
+                    ><input type="radio" name="lab-tab" value="all" /><span>Flags</span></label
+                >
+                <label
+                    ><input type="radio" name="lab-tab" value="changed" /><span
+                        >Changed</span
+                    ></label
+                ><label
+                    ><input type="radio" name="lab-tab" value="journal" /><span
+                        >Journal</span
+                    ></label
+                >
+            </div>
+            <p class="hint">
+                Internal X settings, at your own risk: some may break the page. Reload your X
+                tabs after a change.
+            </p>
+            <p id="reload-notice" class="line" hidden>
+                Reload X to apply your changes.
+                <button id="reload-x">Reload X</button>
+            </p>
+            <div id="experiments"></div>
+            <div id="experiment-list" hidden>
+                <div class="add">
+                    <input
+                        type="search"
+                        id="experiment-search"
+                        aria-label="Search for a flag"
+                        placeholder="e.g. video"
+                    />
+                    <button id="experiment-reset" hidden>Reset all to X’s values</button>
+                </div>
+                <p class="hint" id="experiment-empty" hidden></p>
+                <ul id="experiment-values" class="flags"></ul>
+            </div>
+            <div id="journal" hidden>
+                <p class="hint" id="journal-empty">
+                    No changes yet. Perchoir compares the flags each time X loads.
+                </p>
+                <ul id="journal-entries" class="flags"></ul>
+                <button id="journal-clear" hidden>Clear the journal</button>
+            </div>
+        </section>
+
+        <section id="page-data" hidden>
+            <p>Settings, notes and countries stay in this browser.</p>
+            <div class="actions">
+                <button id="export">Export</button>
+                <button id="import">Import</button>
+                <input type="file" id="file" accept="application/json,.json" hidden />
+            </div>
+            <p class="hint">Importing replaces the settings and adds the notes.</p>
+            <button id="reset">Restore default settings</button>
+            <p class="hint">Your notes are kept.</p>
+        </section>
+    </main>
+    <script src="popup.js"></script>
+</html>

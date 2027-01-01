@@ -1,0 +1,151 @@
+.perchoir-tag {
+    display: inline-flex !important;
+    flex: none;
+    align-items: center;
+    align-self: center;
+    gap: 4px;
+    margin-inline-start: 6px;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+[data-perchoir-stacked] {
+    display: grid !important;
+    grid-template-columns: minmax(0, max-content) auto;
+    justify-content: start;
+}
+
+[data-perchoir-stacked] > * {
+    grid-column: 1;
+}
+
+[data-perchoir-stacked] > :first-child:not(:nth-last-child(2)) {
+    grid-column: 1 / -1;
+}
+
+[data-perchoir-stacked] > .perchoir-tag {
+    grid-column: 2;
+    grid-row: var(--perchoir-handle-line);
+}
+
+.perchoir-tag::before {
+    content: none !important;
+}
+
+.perchoir-tag button {
+    all: unset;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 3px;
+    border-radius: 4px;
+    color: inherit;
+    font:
+        600 12px/1 system-ui,
+        sans-serif !important;
+    opacity: 0.65;
+    cursor: pointer;
+}
+
+.perchoir-tag button:hover,
+.perchoir-tag button[data-known] {
+    opacity: 1;
+}
+
+.perchoir-tag button:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.perchoir-tag button:focus-visible {
+    outline: 2px solid currentColor;
+    opacity: 1;
+}
+
+.perchoir-tag button[aria-busy='true'] {
+    opacity: 0.35;
+    cursor: progress;
+}
+
+.perchoir-tag img {
+    display: block;
+    width: 16px;
+    height: 16px;
+}
+
+.perchoir-tag svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.perchoir-tag button.perchoir-label,
+.perchoir-tag button.perchoir-label:hover {
+    max-width: 140px;
+    padding: 0 7px;
+    background: var(--label-color);
+    color: #fff;
+    opacity: 1;
+}
+
+.perchoir-tag button.perchoir-label:hover {
+    filter: brightness(1.12);
+}
+
+.perchoir-label span {
+    overflow: hidden;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.perchoir-tag button.perchoir-edit {
+    opacity: 0;
+}
+
+:is(article, [data-testid='UserName']):hover .perchoir-tag button.perchoir-edit,
+.perchoir-tag:hover button.perchoir-edit,
+.perchoir-tag button.perchoir-edit:focus-visible {
+    opacity: 0.65;
+}
+
+[data-perchoir-hide] > *:not(.perchoir-bar) {
+    display: none !important;
+}
+
+[data-perchoir-hide='removed'] {
+    height: auto !important;
+    min-height: 1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+
+.perchoir-bar {
+    all: unset;
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    padding: 10px 16px;
+    border-bottom: 1px solid color-mix(in srgb, GrayText 30%, transparent);
+    color: GrayText;
+    font:
+        400 13px/1.4 system-ui,
+        sans-serif;
+    cursor: pointer;
+}
+
+.perchoir-bar:hover {
+    text-decoration: underline;
+}
+
+.perchoir-bar:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+}

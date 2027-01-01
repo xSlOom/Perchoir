@@ -1,0 +1,22 @@
+{
+    "name": "perchoir",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/build.ts",
+        "dev": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/build.ts --watch",
+        "check": "tsc",
+        "test": "npm run check && npm run build && npm run test:unit && npm run test:browser",
+        "test:unit": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"tests/unit/*.test.ts\"",
+        "test:browser": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test --test-concurrency=8 \"tests/browser/*.test.ts\"",
+        "format": "prettier --write ."
+    },
+    "devDependencies": {
+        "@types/chrome": "^0.3.10",
+        "@types/node": "^26.6.12",
+        "esbuild": "^0.28.2",
+        "playwright": "^1.66.1",
+        "prettier": "^3.10.3",
+        "typescript": "^7.1.2"
+    }
+}
