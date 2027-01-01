@@ -1,6 +1,12 @@
+<div align="center">
+
+<img src="public/icons/128.png" alt="Perchoir icon: a bird on its perch" width="96" height="96" />
+
 # Perchoir
 
 **X, the way you'd like it.**
+
+</div>
 
 Perchoir is a Chrome extension that makes X (Twitter) nicer to look at and quieter to read. Pick a theme, clear out the parts of the page you never use, hide the posts you don't want, and save a photo or video in one click.
 
