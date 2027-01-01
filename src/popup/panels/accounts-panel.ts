@@ -60,12 +60,8 @@ async function forgetCountries(): Promise<void> {
     showStatus('Countries cleared');
 }
 
-export function render({ ui, country, autoCountry, notes }: UserSettings): void {
+export function render({ ui, country, notes }: UserSettings): void {
     inputById('country').checked = country;
-    const automatic = inputById('auto-country');
-    automatic.checked = autoCountry;
-    automatic.disabled = !country;
-    byId('auto-country-hint').hidden = !autoCountry;
     inputById('notes').checked = notes;
     renderToggles(ui);
 }
@@ -73,7 +69,6 @@ export function render({ ui, country, autoCountry, notes }: UserSettings): void 
 export function init(): void {
     renderToggles = Controls.addToggles('profile-options', { cleanProfile: 'Clean profiles' });
     Controls.bindCheckbox('country', country => PopupState.update({ country }));
-    Controls.bindCheckbox('auto-country', autoCountry => PopupState.update({ autoCountry }));
     Controls.bindCheckbox('notes', notes => PopupState.update({ notes }));
     byId('clear').addEventListener('click', forgetCountries);
     Store.onChange(renderStoredAccounts);

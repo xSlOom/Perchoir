@@ -64,7 +64,6 @@ const INTERFACE_TOGGLES: InterfaceToggles = {
 };
 const FEATURE_TOGGLES: FeatureToggles = {
     country: true,
-    autoCountry: false,
     notes: true,
     media: true,
     gifs: true,

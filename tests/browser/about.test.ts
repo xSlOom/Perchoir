@@ -19,7 +19,8 @@ test('shows the installed version and the project links', async () => {
         assert.deepEqual(links, [
             REPOSITORY,
             `${REPOSITORY}/releases`,
-            `${REPOSITORY}/issues/new`
+            `${REPOSITORY}/issues/new`,
+            `${REPOSITORY}/blob/main/PRIVACY.md`
         ]);
         await takeScreenshot(popup, 'popup-about');
         assert.deepEqual(errors, []);

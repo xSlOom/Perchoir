@@ -37,7 +37,7 @@ How Perchoir is organized, where to change things, and why some parts work the w
 
 - **X has two designs in circulation.** The old one has fixed colors, translated rule by rule (`legacy-theme.ts`). The new one uses `--x-*` variables (`modern-theme.ts`).
 - **X’s own labels are matched in several languages** (`ad-detector.ts`, `post-types.ts`, `selectors.ts`), because X is displayed in the user’s language.
-- **A country request is sent on a real click, or by itself if “Automatic” is on** (off by default). In automatic mode: only accounts displayed for 2 s in the active tab, one every 8 s, 24 per 15 minutes, 300 per day, and a 24 h stop the first time X refuses. In all cases, at most 30 per 15 minutes across all tabs, 1.5 s apart, and a pause of at least 15 min if X answers 429. Results are kept for 30 days, or 1 day if X gives nothing.
+- **A country request is only sent on a real click.** At most 30 per 15 minutes across all tabs, 1.5 s apart, with a pause of at least 15 min if X answers 429. Results are kept for 30 days, or 1 day if X gives nothing. An automatic mode existed up to version 2.4; it was removed because X does not allow automation.
 - **The address of this request is undocumented.** If X changes it, opening “About this account” on a profile is enough: the extension learns the new one.
 - **Session credentials stay in `src/page`**, in memory.
 - **Video addresses come from responses X has already loaded.** GIFs are MP4 files on X.

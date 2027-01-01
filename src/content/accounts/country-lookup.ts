@@ -1,6 +1,6 @@
 import type { AccountError } from '../../shared/messages.ts';
 import type { Country } from '../../shared/types.ts';
-import type { CountryReply, RequestOrigin } from './country-requests.ts';
+import type { CountryReply } from './country-requests.ts';
 import * as CountryRequests from './country-requests.ts';
 import * as Toast from '../overlay/toast.ts';
 import * as State from '../state.ts';
@@ -50,10 +50,10 @@ function showError(handle: string, reply: LookupError): void {
     Toast.show(ERROR_MESSAGES[reply.error], action);
 }
 
-async function request(handle: string, origin: RequestOrigin): Promise<CountryReply> {
+async function request(handle: string): Promise<CountryReply> {
     handlesInProgress.add(handle);
     State.touch();
-    const reply = await CountryRequests.enqueue(handle, origin);
+    const reply = await CountryRequests.enqueue(handle);
     handlesInProgress.delete(handle);
     State.touch();
     if ('account' in reply) State.rememberCountry(reply.account);
@@ -62,18 +62,8 @@ async function request(handle: string, origin: RequestOrigin): Promise<CountryRe
 
 async function requestOnClick(handle: string): Promise<void> {
     if (handlesInProgress.has(handle)) return;
-    const reply = await request(handle, 'click');
+    const reply = await request(handle);
     if ('error' in reply) showError(handle, reply);
-}
-
-export async function requestAutomatically(handle: string): Promise<boolean> {
-    if (handlesInProgress.has(handle)) return false;
-    const reply = await request(handle, 'automatic');
-    if (!('error' in reply)) return true;
-    if (CountryRequests.ERRORS_SUSPENDING_AUTOMATIC_REQUESTS.includes(reply.error)) {
-        Toast.show('X refused a request. Automatic countries are paused for 24 h.');
-    }
-    return reply.error !== 'paused';
 }
 
 export function showOrRequest(handle: string): void {

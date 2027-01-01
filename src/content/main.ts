@@ -1,7 +1,6 @@
 import type { UserSettings } from '../shared/types.ts';
 import * as AccountTags from './accounts/account-tags.ts';
 import * as Experiments from './experiments.ts';
-import * as AutoLookup from './accounts/auto-lookup.ts';
 import * as FavoriteEmojis from './pickers/favorite-emojis.ts';
 import * as GifBar from './pickers/gif-bar.ts';
 import * as MediaFrames from './media/media-frames.ts';
@@ -84,7 +83,6 @@ function start() {
     MediaHover.watch();
     GifBar.watch();
     FavoriteEmojis.watch();
-    AutoLookup.watch();
 }
 
 function startAfterFirstRender() {

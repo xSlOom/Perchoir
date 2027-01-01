@@ -59,13 +59,9 @@ export function layout({ ui }: UserSettings): string {
     return count(hidden + hiddenMenu.length, 'hidden item', 'hidden items') || AS_X;
 }
 
-export function accounts({ ui, country, autoCountry, notes }: UserSettings): string {
+export function accounts({ ui, country, notes }: UserSettings): string {
     return join(
-        [
-            ui.cleanProfile && 'clean profiles',
-            country && (autoCountry ? 'automatic countries' : 'countries'),
-            notes && 'notes'
-        ],
+        [ui.cleanProfile && 'clean profiles', country && 'countries', notes && 'notes'],
         AS_X
     );
 }

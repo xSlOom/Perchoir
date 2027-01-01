@@ -114,12 +114,11 @@ It's worth exporting your settings from time to time. The file contains your set
 
 Your settings, notes and saved countries stay in your browser. Perchoir has no server, no analytics and no account to create. It asks Chrome for two permissions: `storage`, to remember your settings, and `downloads`, to save media.
 
-Looking up a country sends a request to X from your own session. By default, Perchoir only does this when you click a flag, and never more than 30 times every 15 minutes.
+Looking up a country sends a request to X from your own session. Perchoir only does this when you click a flag, and never more than 30 times every 15 minutes.
 
 Favorite GIFs are loaded from GIPHY, the service X already uses for its GIF window.
 
-> [!WARNING]
-> There is also an **Automatic** mode that looks up countries as you scroll. It is slow on purpose and off by default, because X does not allow automation: using it could get your account limited or suspended.
+The [privacy policy](PRIVACY.md) lists everything Perchoir stores and every request it makes.
 
 ## Working on the code
 

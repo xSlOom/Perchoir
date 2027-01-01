@@ -57,7 +57,6 @@ export interface InterfaceSettings extends InterfaceToggles {
 
 export interface FeatureToggles {
     country: boolean;
-    autoCountry: boolean;
     notes: boolean;
     media: boolean;
     gifs: boolean;
@@ -108,9 +107,6 @@ export interface Country {
 export interface Quota {
     calls: number[];
     until: number;
-    automaticDay: string;
-    automaticCalls: number;
-    automaticUntil: number;
 }
 
 export type StoredRecord = Record<string, unknown>;
