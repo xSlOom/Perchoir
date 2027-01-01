@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.5.0](https://github.com/xSlOom/Perchoir/compare/v2.4.0...v2.5.0) (2027-01-01)
+
+
+### Features
+
+* remove automatic countries and add a privacy policy ([#9](https://github.com/xSlOom/Perchoir/issues/9)) ([5897abd](https://github.com/xSlOom/Perchoir/commit/5897abdbd12c33727f73004f3edf6dc5984219b1))
+
+
+### Bug Fixes
+
+* add a margin around the icon for the Chrome Web Store ([#2](https://github.com/xSlOom/Perchoir/issues/2)) ([c528b4f](https://github.com/xSlOom/Perchoir/commit/c528b4f39bb9ae706aa77b6f9f073764484d286a))
+
 ## [2.4.0](https://github.com/xSlOom/Perchoir/compare/v2.3.0...v2.4.0) (2027-01-01)
 
 
