@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/icons/128.png" alt="Perchoir icon: a bird on its perch" width="96" height="96" />
+<img src="public/icons/128.png" alt="Perchoir icon: a bird on its perch" width="128" height="128" />
 
 # Perchoir
 
