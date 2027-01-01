@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.4.0](https://github.com/xSlOom/Perchoir/compare/v2.3.0...v2.4.0) (2027-01-01)
+
+
+### Features
+
+* add favorite and larger GIFs ([#8](https://github.com/xSlOom/Perchoir/issues/8)) ([8f9466e](https://github.com/xSlOom/Perchoir/commit/8f9466e6f6c6408013b98f370498b7d578c40ac3))
+* add favorite emojis ([#7](https://github.com/xSlOom/Perchoir/issues/7)) ([7b2caef](https://github.com/xSlOom/Perchoir/commit/7b2caefd18c5ca71544e4e6d39ce7285bafba6d5))
+* add GIF categories ([#5](https://github.com/xSlOom/Perchoir/issues/5)) ([58776f8](https://github.com/xSlOom/Perchoir/commit/58776f8c461b7b49fbebf1a8d0b276956b1a60d0))
+
 ## [2.3.0](https://github.com/xSlOom/Perchoir/compare/v2.2.0...v2.3.0) (2027-01-01)
 
 
