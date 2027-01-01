@@ -2,7 +2,6 @@
     "manifest_version": 3,
     "name": "Perchoir — X your way",
     "short_name": "Perchoir",
-    "version": "2.1.0",
     "description": "Themes, a lighter interface, account countries on demand, notes and filters for X (Twitter).",
     "minimum_chrome_version": "120",
     "permissions": ["storage", "downloads"],

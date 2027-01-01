@@ -1,0 +1,46 @@
+name: CI
+
+on:
+    pull_request:
+        types: [opened, synchronize, reopened, edited]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.head_ref || github.ref_name }}
+    cancel-in-progress: true
+
+jobs:
+    title:
+        name: Title
+        if: github.event_name == 'pull_request'
+        runs-on: ubuntu-latest
+        steps:
+            - name: Check the pull request title
+              env:
+                  TITLE: ${{ github.event.pull_request.title }}
+              run: |
+                  pattern='^(feat|fix|perf|docs|style|refactor|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: .+'
+                  if [[ ! "$TITLE" =~ $pattern ]]; then
+                      echo '::error::Start the title with a type, for example "feat: add nicknames" or "fix: keep icons aligned".'
+                      exit 1
+                  fi
+
+    tests:
+        name: Tests
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 22
+                  cache: npm
+            - run: npm ci
+            - run: npx prettier --check .
+            - run: npx playwright install --with-deps chromium
+            - run: npm test

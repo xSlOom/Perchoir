@@ -49,3 +49,20 @@ How Perchoir is organized, where to change things, and why some parts work the w
 ## Tests
 
 The browser tests load the real extension on fake pages that imitate both X designs. No request reaches X. Install the test browser once with `npx playwright install chromium`; `openssl` is also required, for the fake media server.
+
+## Contributing and releases
+
+Changes reach `main` through pull requests, which are squashed into a single commit. The pull request title becomes the commit message, so it must start with a type:
+
+| Title                              | Effect on the version |
+| ---------------------------------- | --------------------- |
+| `fix: keep icons aligned`          | 2.1.0 → 2.1.1         |
+| `feat: add account nicknames`      | 2.1.0 → 2.2.0         |
+| `feat!: change the file format`    | 2.1.0 → 3.0.0         |
+| `docs:`, `test:`, `ci:`, `chore:`… | No release            |
+
+After each merge, [release-please](https://github.com/googleapis/release-please) opens or updates a release pull request with the next version and its changelog. Merging that pull request creates the tag and the GitHub release, then attaches `perchoir.zip`.
+
+The version lives in `package.json` only; the build copies it into the extension's manifest. The archive keeps the same name in every release, so that it unzips into the same folder and Chrome keeps the user's settings.
+
+Pull requests opened by GitHub Actions do not start other workflows. That is why `release.yml` starts the tests on the release pull request itself.

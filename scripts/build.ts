@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, rm } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { context } from 'esbuild';
 
@@ -14,8 +14,19 @@ async function emptyOutput(): Promise<void> {
     }
 }
 
+const readJson = async (file: string): Promise<Record<string, unknown>> =>
+    JSON.parse(await readFile(file, 'utf8'));
+
+async function writeManifest(): Promise<void> {
+    const manifest = await readJson(path.join(STATIC_FILES, 'manifest.json'));
+    const { version } = await readJson(path.join(PROJECT, 'package.json'));
+    const content = JSON.stringify({ ...manifest, version }, null, 4);
+    await writeFile(path.join(OUTPUT, 'manifest.json'), content);
+}
+
 await emptyOutput();
 await cp(STATIC_FILES, OUTPUT, { recursive: true });
+await writeManifest();
 
 const bundler = await context({
     absWorkingDir: PROJECT,

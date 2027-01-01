@@ -1,5 +1,6 @@
 {
     "name": "perchoir",
+    "version": "2.1.0",
     "private": true,
     "type": "module",
     "scripts": {
@@ -8,7 +9,7 @@
         "check": "tsc",
         "test": "npm run check && npm run build && npm run test:unit && npm run test:browser",
         "test:unit": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"tests/unit/*.test.ts\"",
-        "test:browser": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test --test-concurrency=8 \"tests/browser/*.test.ts\"",
+        "test:browser": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"tests/browser/*.test.ts\"",
         "format": "prettier --write ."
     },
     "devDependencies": {

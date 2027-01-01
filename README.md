@@ -53,27 +53,31 @@ X ships with hundreds of hidden switches for features it is testing. The **Lab**
 
 ## Getting started
 
-You'll need Chrome 120 or later and [Node.js](https://nodejs.org) 22 or later.
+You'll need Chrome 120 or later.
 
-**1. Build the extension.** From the project folder:
+**1. Get the extension.** Download [`perchoir.zip`](https://github.com/xSlOom/Perchoir/releases/latest/download/perchoir.zip) from the latest release and unzip it into a folder you'll keep. To build it yourself instead, see [below](#building-from-source).
+
+**2. Add it to Chrome.** Open `chrome://extensions`, turn on **Developer mode** in the top right corner, click **Load unpacked** and select the unzipped folder, the one that contains `manifest.json`.
+
+**3. Reload X.** Refresh any X tab that was already open, then click the Perchoir icon in the toolbar. If you don't see it, look under the puzzle piece.
+
+> [!IMPORTANT]
+> Don't move or rename this folder afterwards. Chrome recognizes the extension by its location, and you would lose your settings and notes.
+
+### Updating
+
+Download the new `perchoir.zip` and replace the contents of **the same folder**. Then click ⟳ on the Perchoir card in `chrome://extensions` and reload your X tabs. Your settings stay in place.
+
+### Building from source
+
+With [Node.js](https://nodejs.org) 22 or later, run this from the project folder:
 
 ```sh
 npm install
 npm run build
 ```
 
-This creates a folder named `extension`.
-
-**2. Add it to Chrome.** Open `chrome://extensions`, turn on **Developer mode** in the top right corner, click **Load unpacked** and select the `extension` folder.
-
-**3. Reload X.** Refresh any X tab that was already open, then click the Perchoir icon in the toolbar. If you don't see it, look under the puzzle piece.
-
-> [!IMPORTANT]
-> Don't move or rename the `extension` folder afterwards. Chrome recognizes the extension by its location, and you would lose your settings and notes.
-
-### Updating
-
-Run `npm run build` again, click ⟳ on the Perchoir card in `chrome://extensions`, and reload your X tabs. Your settings stay in place.
+This creates an `extension` folder, ready to load into Chrome. To update, run `npm run build` again and click ⟳.
 
 ## Using it
 
@@ -117,7 +121,7 @@ Perchoir is written in TypeScript and has no runtime dependencies.
 
 Before running the tests for the first time, install their browser with `npx playwright install chromium`. They run on fake pages and never contact X.
 
-The [development notes](docs/development.md) explain how the code is organized, which file to open for a given change, and the reasoning behind the less obvious choices.
+The [development notes](docs/development.md) explain how the code is organized, which file to open for a given change, how releases are made, and the reasoning behind the less obvious choices.
 
 ## When something stops working
 
