@@ -11,6 +11,13 @@
         <span id="status" role="status"></span>
     </header>
     <main>
+        <div id="x-notice" hidden>
+            <p>
+                <b>Perchoir only works on X.</b>
+                <a href="https://x.com/home" target="_blank">Open X</a>
+            </p>
+            <p>Already on X? Reload the page.</p>
+        </div>
         <nav id="home" aria-label="Settings"></nav>
 
         <section id="page-theme" hidden>
@@ -217,6 +224,35 @@
             <p class="hint">Importing replaces the settings and adds the notes.</p>
             <button id="reset">Restore default settings</button>
             <p class="hint">Your notes are kept.</p>
+        </section>
+
+        <section id="page-about" hidden>
+            <div class="identity">
+                <img src="../icons/128.png" alt="" width="56" height="56" />
+                <p>
+                    <b>X, the way you’d like it.</b>
+                    <span id="version"></span>
+                </p>
+            </div>
+            <ul class="links">
+                <li>
+                    <a href="https://github.com/xSlOom/Perchoir" target="_blank">Source code</a>
+                </li>
+                <li>
+                    <a href="https://github.com/xSlOom/Perchoir/releases" target="_blank"
+                        >What’s new</a
+                    >
+                </li>
+                <li>
+                    <a href="https://github.com/xSlOom/Perchoir/issues/new" target="_blank"
+                        >Report a bug</a
+                    >
+                </li>
+            </ul>
+            <p class="hint">
+                Free software under the MIT License. Perchoir is an independent project, not
+                affiliated with X Corp.
+            </p>
         </section>
     </main>
     <script src="popup.js"></script>

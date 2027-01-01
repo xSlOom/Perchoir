@@ -19,7 +19,8 @@ const PAGES: Page[] = [
     { id: 'accounts', title: 'Accounts and profiles', summarize: Summaries.accounts },
     { id: 'filters', title: 'Filters', summarize: Summaries.filters },
     { id: 'lab', title: 'Lab', summarize: Summaries.lab },
-    { id: 'data', title: 'Data', summarize: () => 'Export, import, restore' }
+    { id: 'data', title: 'Data', summarize: () => 'Export, import, restore' },
+    { id: 'about', title: 'About', summarize: Summaries.version }
 ];
 
 const summaries = new Map<Page, HTMLElement>();

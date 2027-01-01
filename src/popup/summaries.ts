@@ -87,3 +87,5 @@ export function lab({ experiments }: UserSettings): string {
     const changes = Object.keys(experiments).length;
     return count(changes, 'changed flag', 'changed flags') || 'Hidden X features';
 }
+
+export const version = (): string => `Version ${chrome.runtime.getManifest().version}`;

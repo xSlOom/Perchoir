@@ -160,7 +160,7 @@ test('applies on opening a flag changed without an X tab', async () => {
         const data = await page.evaluate(() => window.__INITIAL_DATA__);
         assert.equal(data?.featureSwitchPayload.features[VIDEO], true);
         await page.waitForTimeout(1500);
-        assert.ok(loads.length <= 1, 'X se recharge en boucle');
+        assert.ok(loads.length <= 1, 'X reloads in a loop');
         assert.deepEqual(errors, []);
     });
 });

@@ -5,6 +5,7 @@ import { RELOAD_MESSAGE } from '../../shared/messages.ts';
 import * as KnownExperiments from '../../shared/known-experiments.ts';
 import * as Store from '../../shared/store.ts';
 import type { UserSettings } from '../../shared/types.ts';
+import * as ActiveTab from '../active-tab.ts';
 import * as ExperimentSelect from '../experiment-select.ts';
 import { byId, inputById, showStatus } from '../popup-dom.ts';
 import * as PopupState from '../popup-state.ts';
@@ -36,16 +37,9 @@ function updateValues(): void {
 const isChanged = (name: string): boolean => name in PopupState.settings.experiments;
 
 async function reloadActiveTab(): Promise<void> {
-    const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
-    try {
-        await chrome.tabs.sendMessage(tab?.id ?? chrome.tabs.TAB_ID_NONE, {
-            type: RELOAD_MESSAGE
-        });
-        byId('reload-notice').hidden = true;
-        showStatus('X reloaded');
-    } catch {
-        showStatus('Open an X tab first');
-    }
+    const isReloaded = await ActiveTab.sendMessage(RELOAD_MESSAGE);
+    if (isReloaded) byId('reload-notice').hidden = true;
+    showStatus(isReloaded ? 'X reloaded' : 'Open an X tab first');
 }
 
 function createHighlight([name, label]: [string, string]): HTMLElement {

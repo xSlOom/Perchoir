@@ -1,6 +1,7 @@
 export const PAGE_REQUEST_EVENT = 'perchoir:to-page';
 export const PAGE_MESSAGE_EVENT = 'perchoir:from-page';
 export const RELOAD_MESSAGE = 'reload-page';
+export const PRESENCE_MESSAGE = 'check-presence';
 export const EXPERIMENT_CHOICES_KEY = 'perchoir:experiments';
 
 export interface Account {

@@ -66,7 +66,7 @@ svg {
     align-items: center;
     gap: 12px;
     width: 100%;
-    padding: 9px 8px;
+    padding: 5px 8px;
     border: 0;
     background: none;
     text-align: left;
@@ -450,4 +450,60 @@ body[data-page='lab']:has(#reload-notice:not([hidden])) .flags {
 #journal-entries {
     height: auto;
     max-height: 340px;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 3px;
+}
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+#x-notice {
+    margin-bottom: 10px;
+    padding: 6px 12px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    font-size: 13px;
+}
+body[data-page]:not([data-page='home']) #x-notice {
+    display: none;
+}
+#x-notice p {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+}
+#x-notice a {
+    font-weight: 600;
+}
+#x-notice p + p,
+.identity span {
+    color: var(--muted);
+}
+
+.identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.identity p {
+    margin: 0;
+}
+.identity b {
+    display: block;
+    font-weight: 600;
+}
+.links {
+    margin: 16px 0;
+    padding: 0;
+    list-style: none;
+}
+.links li {
+    padding: 9px 0;
+    border-top: 1px solid var(--border);
+}
+.links li:last-child {
+    border-bottom: 1px solid var(--border);
 }

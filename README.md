@@ -93,6 +93,7 @@ Most settings apply as soon as you change them. Lab switches are the exception: 
 | Hide posts                         | **Filters**                            |
 | Try hidden X features              | **Lab**                                |
 | Back up my settings                | **Data**                               |
+| Check my version or report a bug   | **About**                              |
 | See an account's country           | The flag next to its name, on X        |
 | Write a note about an account      | The pencil that appears on hover, on X |
 
