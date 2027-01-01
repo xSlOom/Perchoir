@@ -65,3 +65,9 @@ test('keeps an empty list of GIF categories and restores a missing one', () => {
     ]);
     assert.equal(Settings.sanitize({}).gifCategories.length, 9);
 });
+
+test('rejects invalid favorite emojis and duplicates', () => {
+    const grin = { name: 'Grin', code: '1f601' };
+    const favoriteEmojis = [grin, grin, { name: 'x', code: '../a' }, { code: '1f602' }, 4];
+    assert.deepEqual(Settings.sanitize({ favoriteEmojis }).favoriteEmojis, [grin]);
+});

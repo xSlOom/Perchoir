@@ -10,7 +10,7 @@
 
 Perchoir is a Chrome extension that makes X (Twitter) nicer to look at and quieter to read. Pick a theme, clear out the parts of the page you never use, hide the posts you don't want, and save a photo or video in one click.
 
-Apart from ad hiding, country flags, notes, GIF categories and the download button, everything is off when you install it. X stays as you know it until you decide otherwise.
+Apart from ad hiding, country flags, notes, the download button and a few shortcuts in the GIF and emoji windows, everything is off when you install it. X stays as you know it until you decide otherwise.
 
 ![The Perchoir popup: theme, feed and filter pages](docs/popup.png)
 
@@ -47,9 +47,11 @@ Click the pencil to add a private note or a colored label. Only you can see them
 
 Hover over an image, GIF or video and a download button appears. Images are saved in their original size when X allows it. If a post has several, you can take them all at once.
 
-### Find the right GIF
+### Find the right GIF or emoji
 
 When you add a GIF to a post, categories such as Happy, Sad, LOL or Party appear under the search box. One click runs the word in X's own GIF search, and you can replace them with your own.
+
+The emoji window gets a row of favorites. Click its pencil, then choose up to 15 emojis you want to keep at hand.
 
 ### Peek behind the curtain
 
@@ -93,6 +95,7 @@ Most settings apply as soon as you change them. Lab switches are the exception: 
 | Change the layout or text size     | **Feed**                               |
 | Blur or resize media               | **Media and GIFs**                     |
 | Choose my GIF categories           | **Media and GIFs**                     |
+| Choose my favorite emojis          | The pencil in X's emoji window         |
 | Remove menu items or side panels   | **Menu and columns**                   |
 | Clean up profiles, manage my notes | **Accounts and profiles**              |
 | Hide posts                         | **Filters**                            |

@@ -92,7 +92,7 @@ function createFakeX(html: string, findProfile: FindProfile) {
         if (url.pathname.includes('/graphql/')) {
             return route.fulfill({ headers: CORS_HEADERS, json: {} });
         }
-        if (url.hostname === 'abs-0.twimg.com') {
+        if (['abs-0.twimg.com', 'abs.twimg.com'].includes(url.hostname)) {
             return route.fulfill({ contentType: 'image/svg+xml', body: FLAG_IMAGE });
         }
         return route.fulfill({ contentType: 'text/html; charset=utf-8', body: html });

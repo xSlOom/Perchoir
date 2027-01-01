@@ -2,7 +2,8 @@ import type { UserSettings } from '../shared/types.ts';
 import * as AccountTags from './accounts/account-tags.ts';
 import * as Experiments from './experiments.ts';
 import * as AutoLookup from './accounts/auto-lookup.ts';
-import * as GifCategories from './gifs/gif-categories.ts';
+import * as FavoriteEmojis from './pickers/favorite-emojis.ts';
+import * as GifCategories from './pickers/gif-categories.ts';
 import * as MediaFrames from './media/media-frames.ts';
 import * as MediaHover from './media/media-hover.ts';
 import * as PageBridge from './page-bridge.ts';
@@ -30,6 +31,7 @@ const updates: Record<string, () => void> = {
     mediaFrames: () => MediaFrames.update(),
     posts: () => PostFilters.update(),
     gifs: () => GifCategories.update(),
+    emojis: () => FavoriteEmojis.update(),
     followingTab: () => FollowingTab.openOnce(State.settings)
 };
 let isStarted = false;
@@ -81,6 +83,7 @@ function start() {
     setInterval(() => StyleManager.refreshTheme(), THEME_CHECK_INTERVAL);
     MediaHover.watch();
     GifCategories.watch();
+    FavoriteEmojis.watch();
     AutoLookup.watch();
 }
 

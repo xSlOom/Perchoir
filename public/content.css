@@ -186,3 +186,71 @@
     outline: 2px solid var(--perchoir-ink);
     outline-offset: 2px;
 }
+
+.perchoir-emojis {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    flex: none;
+    padding: 4px 10px;
+    border-bottom: 1px solid color-mix(in srgb, var(--perchoir-ink) 20%, transparent);
+    color: var(--perchoir-ink);
+    font:
+        400 13px/1.4 system-ui,
+        sans-serif;
+}
+
+.perchoir-emojis button {
+    all: unset;
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 34px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.perchoir-emojis button:hover {
+    background: color-mix(in srgb, var(--perchoir-ink) 14%, transparent);
+}
+
+.perchoir-emojis button:focus-visible {
+    outline: 2px solid var(--perchoir-ink);
+    outline-offset: -2px;
+}
+
+.perchoir-emojis img {
+    width: 22px;
+    height: 22px;
+}
+
+.perchoir-emojis:has(p) .perchoir-emoji::after {
+    content: '×';
+    position: absolute;
+    top: 1px;
+    right: 2px;
+    width: 14px;
+    border-radius: 7px;
+    background: var(--perchoir-ink);
+    color: var(--perchoir-ground);
+    font: 600 12px/14px system-ui;
+    text-align: center;
+}
+
+.perchoir-emojis svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.perchoir-emojis .perchoir-emoji-invitation,
+.perchoir-emojis p {
+    grid-column: 1 / -1;
+}
+
+.perchoir-emojis p {
+    margin: 2px 4px 4px;
+}

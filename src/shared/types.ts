@@ -60,6 +60,12 @@ export interface FeatureToggles {
     notes: boolean;
     media: boolean;
     gifs: boolean;
+    emojis: boolean;
+}
+
+export interface FavoriteEmoji {
+    name: string;
+    code: string;
 }
 
 export type ExperimentChoices = Record<string, boolean>;
@@ -74,6 +80,7 @@ export interface UserSettings extends FeatureToggles {
     places: string[];
     allow: string[];
     gifCategories: string[];
+    favoriteEmojis: FavoriteEmoji[];
     experiments: ExperimentChoices;
 }
 

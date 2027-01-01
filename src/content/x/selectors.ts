@@ -97,5 +97,8 @@ export const HIDDEN_ROW = '[data-perchoir-hide]';
 export const ACCOUNT_TAG = '.perchoir-tag';
 export const GIF_SEARCH = '[data-testid="gifSearchSearchInput"]';
 export const GIF_CATEGORIES = '.perchoir-gifs';
+export const EMOJI_LIST = '#emoji_picker_categories_dom_id';
+export const EMOJI_OPTION = '[role="option"]';
+export const FAVORITE_EMOJIS = '.perchoir-emojis';
 export const sidebarBlock = (kind: SidebarBlockKind): string =>
     `[data-perchoir-block="${kind}"]`;

@@ -37,8 +37,9 @@ function addCategory(event: Event): void {
     PopupState.update({ gifCategories: [...gifCategories, name] });
 }
 
-export function render({ gifs, gifCategories }: UserSettings): void {
+export function render({ gifs, gifCategories, emojis }: UserSettings): void {
     inputById('gifs').checked = gifs;
+    inputById('emojis').checked = emojis;
     byId('gif-options').hidden = !gifs;
     byId('gif-categories').replaceChildren(...gifCategories.map(createCategory));
     byId('gif-restore').hidden =
@@ -47,6 +48,7 @@ export function render({ gifs, gifCategories }: UserSettings): void {
 
 export function init(): void {
     Controls.bindCheckbox('gifs', gifs => PopupState.update({ gifs }));
+    Controls.bindCheckbox('emojis', emojis => PopupState.update({ emojis }));
     byId('gif-form').addEventListener('submit', addCategory);
     byId('gif-restore').addEventListener('click', () =>
         PopupState.update({ gifCategories: Settings.DEFAULTS.gifCategories })

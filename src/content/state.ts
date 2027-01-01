@@ -3,7 +3,13 @@ import * as Handles from '../shared/handles.ts';
 import * as Notes from '../shared/notes.ts';
 import * as Settings from '../shared/settings.ts';
 import * as Store from '../shared/store.ts';
-import type { Country, Note, StoredRecord, UserSettings } from '../shared/types.ts';
+import type {
+    Country,
+    FavoriteEmoji,
+    Note,
+    StoredRecord,
+    UserSettings
+} from '../shared/types.ts';
 import * as Values from '../shared/values.ts';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -113,4 +119,14 @@ export async function togglePlace(place: string): Promise<void> {
         ? latest.places.filter(other => other !== key)
         : [...latest.places, key];
     await Store.writeSettings({ ...latest, places });
+}
+
+export async function toggleEmoji(emoji: FavoriteEmoji): Promise<boolean> {
+    const latest = await Store.readSettings();
+    const others = latest.favoriteEmojis.filter(({ code }) => code !== emoji.code);
+    const isKnown = others.length < latest.favoriteEmojis.length;
+    if (!isKnown && others.length >= Settings.MAX_FAVORITE_EMOJIS) return false;
+    const favoriteEmojis = isKnown ? others : [...others, emoji];
+    await Store.writeSettings({ ...latest, favoriteEmojis });
+    return true;
 }

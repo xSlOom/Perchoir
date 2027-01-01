@@ -512,3 +512,7 @@ body[data-page]:not([data-page='home']) #x-notice {
 #gif-restore {
     margin-top: 10px;
 }
+
+#gif-options + .check {
+    margin-top: 12px;
+}
