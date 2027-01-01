@@ -486,7 +486,10 @@ body[data-page]:not([data-page='home']) #x-notice {
 .identity {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 23px;
+}
+.identity img {
+    margin: -9px;
 }
 .identity p {
     margin: 0;
