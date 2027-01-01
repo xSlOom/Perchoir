@@ -3,6 +3,7 @@ import * as AboutPanel from './panels/about-panel.ts';
 import * as AccountsPanel from './panels/accounts-panel.ts';
 import * as DataPanel from './panels/data-panel.ts';
 import * as FiltersPanel from './panels/filters-panel.ts';
+import * as GifPanel from './panels/gif-panel.ts';
 import * as FeedPanel from './panels/feed-panel.ts';
 import * as LabPanel from './panels/lab-panel.ts';
 import * as LayoutPanel from './panels/layout-panel.ts';
@@ -17,6 +18,7 @@ const panels = [
     ThemePanel,
     FeedPanel,
     MediaPanel,
+    GifPanel,
     LayoutPanel,
     AccountsPanel,
     FiltersPanel,

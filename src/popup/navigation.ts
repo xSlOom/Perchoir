@@ -14,7 +14,7 @@ const HOME_TITLE = 'Perchoir';
 const PAGES: Page[] = [
     { id: 'theme', title: 'Theme', summarize: Summaries.theme },
     { id: 'feed', title: 'Feed', summarize: Summaries.feed },
-    { id: 'media', title: 'Images and videos', summarize: Summaries.media },
+    { id: 'media', title: 'Media and GIFs', summarize: Summaries.media },
     { id: 'layout', title: 'Menu and columns', summarize: Summaries.layout },
     { id: 'accounts', title: 'Accounts and profiles', summarize: Summaries.accounts },
     { id: 'filters', title: 'Filters', summarize: Summaries.filters },

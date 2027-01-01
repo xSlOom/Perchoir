@@ -89,6 +89,27 @@
             </label>
             <div id="media-options" class="group"></div>
             <label class="check"><input type="checkbox" id="media" /> Download button</label>
+            <label class="check"><input type="checkbox" id="gifs" /> GIF categories</label>
+            <div id="gif-options" class="indented">
+                <p class="hint">
+                    Shortcuts in the window where you pick a GIF. Each one runs its word in X’s
+                    own search.
+                </p>
+                <ul id="gif-categories" class="chips"></ul>
+                <form id="gif-form" class="add">
+                    <input
+                        id="gif-category"
+                        aria-label="New GIF category"
+                        placeholder="e.g. facepalm"
+                        maxlength="30"
+                        autocomplete="off"
+                    />
+                    <button>Add</button>
+                </form>
+                <button id="gif-restore" type="button" hidden>
+                    Restore default categories
+                </button>
+            </div>
         </section>
 
         <section id="page-layout" hidden>

@@ -39,14 +39,15 @@ export function feed({ ui }: UserSettings): string {
     );
 }
 
-export function media({ ui, media: canDownload }: UserSettings): string {
+export function media({ ui, media: canDownload, gifs }: UserSettings): string {
     return join(
         [
             ui.blurMedia && 'blur',
             ui.mediaHeight !== Settings.DEFAULT_MEDIA_HEIGHT && `${ui.mediaHeight} px max`,
             ui.mediaCorners === 'square' && 'square corners',
             ui.mediaCorners === 'round' && 'extra round corners',
-            canDownload && 'downloads'
+            canDownload && 'downloads',
+            gifs && 'GIF categories'
         ],
         AS_X
     );

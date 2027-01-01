@@ -57,3 +57,11 @@ test('keeps the chosen theme when its identifier was renamed', () => {
     assert.equal(Settings.sanitize({ theme: 'foret' }).theme, 'forest');
     assert.equal(Settings.sanitize({ theme: 'constructor' }).theme, 'none');
 });
+
+test('keeps an empty list of GIF categories and restores a missing one', () => {
+    assert.deepEqual(Settings.sanitize({ gifCategories: [] }).gifCategories, []);
+    assert.deepEqual(Settings.sanitize({ gifCategories: [' Cat ', 'Cat', 4] }).gifCategories, [
+        'Cat'
+    ]);
+    assert.equal(Settings.sanitize({}).gifCategories.length, 9);
+});

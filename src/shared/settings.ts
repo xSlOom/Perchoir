@@ -18,6 +18,8 @@ import type {
 } from './types.ts';
 
 const MAX_CSS_LENGTH = 50000;
+const MAX_GIF_CATEGORY_LENGTH = 30;
+const GIF_CATEGORIES = ['Happy', 'Sad', 'LOL', 'Love', 'Angry', 'Wow', 'Yes', 'No', 'Party'];
 const FONT_NAMES: FontName[] = ['default', 'system', 'serif', 'verdana', 'mono'];
 const AVATAR_STYLES: AvatarStyle[] = ['default', 'square', 'hidden'];
 const FEED_LAYOUTS: FeedLayout[] = ['default', 'compact', 'magazine', 'list'];
@@ -57,9 +59,11 @@ const FEATURE_TOGGLES: FeatureToggles = {
     country: true,
     autoCountry: false,
     notes: true,
-    media: true
+    media: true,
+    gifs: true
 };
 
+export const MAX_GIF_CATEGORIES = 20;
 export const DEFAULT_WIDTH = 600;
 export const DEFAULT_TEXT_SIZE = 100;
 export const DEFAULT_MEDIA_HEIGHT = 700;
@@ -82,6 +86,7 @@ export const DEFAULTS: UserSettings = {
     words: [],
     places: [],
     allow: [],
+    gifCategories: GIF_CATEGORIES,
     experiments: {}
 };
 
@@ -130,6 +135,11 @@ const sanitizePlaces = (places: unknown): string[] => [
     ...new Set(Values.uniqueTexts(places, 80, 300).map(Countries.placeKey))
 ];
 
+const sanitizeGifCategories = (categories: unknown): string[] =>
+    Array.isArray(categories)
+        ? Values.uniqueTexts(categories, MAX_GIF_CATEGORY_LENGTH, MAX_GIF_CATEGORIES)
+        : GIF_CATEGORIES;
+
 const sanitizeHandles = (handles: unknown): string[] =>
     [...new Set(Values.asList(handles).map(Handles.normalize).filter(Values.isPresent))].slice(
         0,
@@ -149,6 +159,7 @@ export function sanitize(raw: unknown): UserSettings {
         words: Values.uniqueTexts(source.words, 100, 500),
         places: sanitizePlaces(source.places),
         allow: sanitizeHandles(source.allow),
+        gifCategories: sanitizeGifCategories(source.gifCategories),
         experiments: Experiments.sanitizeChoices(source.experiments)
     };
 }

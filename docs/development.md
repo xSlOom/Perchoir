@@ -14,6 +14,7 @@ How Perchoir is organized, where to change things, and why some parts work the w
 | `src/content/styles`   | Turns the settings into CSS                                           |
 | `src/content/accounts` | Flags, labels and country requests                                    |
 | `src/content/posts`    | Ads, post types, hidden words and countries                           |
+| `src/content/gifs`     | Categories in X's GIF window                                          |
 | `src/content/media`    | Media detection and downloads                                         |
 | `src/content/overlay`  | Messages, note editor, download button                                |
 | `src/content/state.ts` | Settings, countries and notes in memory                               |
@@ -44,6 +45,7 @@ How Perchoir is organized, where to change things, and why some parts work the w
 - **A smaller image size is tried only if the server refuses the original**, never after a cancellation.
 - **X’s flags are read from `__INITIAL_DATA__` (or `__INITIAL_STATE__`), then from `help/settings.json`.** X reserves its own override for its employees; Perchoir does not imitate it and only changes the received value, for any yes/no flag. `shared/known-experiments.ts` contains the flags found in X’s code in January 2027, with their default values; those X sends are added to them. Choices are copied to x.com’s `localStorage`, the only way to read them before X starts.
 - **The flag journal ignores more than 50 additions at once**: that is another list (a design change), not something new.
+- **GIF categories fill in X's own search field.** No other service is involved. They were built for the old design's GIF window; the new design's window has not been checked yet.
 - **Everything is stored in `chrome.storage.local`.** Permissions: `storage` and `downloads`.
 
 ## Tests

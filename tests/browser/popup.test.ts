@@ -26,7 +26,7 @@ test('applies settings to the open page', async () => {
         await popup.locator('#avatars:disabled').waitFor();
         await takeScreenshot(popup, 'popup-feed');
 
-        await openPage(popup, 'Images and videos');
+        await openPage(popup, 'Media and GIFs');
         await popup.getByLabel('Blur').check();
         await takeScreenshot(popup, 'popup-media');
 

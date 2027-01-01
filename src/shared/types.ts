@@ -59,6 +59,7 @@ export interface FeatureToggles {
     autoCountry: boolean;
     notes: boolean;
     media: boolean;
+    gifs: boolean;
 }
 
 export type ExperimentChoices = Record<string, boolean>;
@@ -72,6 +73,7 @@ export interface UserSettings extends FeatureToggles {
     words: string[];
     places: string[];
     allow: string[];
+    gifCategories: string[];
     experiments: ExperimentChoices;
 }
 

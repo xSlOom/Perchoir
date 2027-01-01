@@ -95,5 +95,7 @@ export const LEGACY_AVATAR_COLUMN =
 export const MARKED_SIDEBAR = '[data-perchoir-right]';
 export const HIDDEN_ROW = '[data-perchoir-hide]';
 export const ACCOUNT_TAG = '.perchoir-tag';
+export const GIF_SEARCH = '[data-testid="gifSearchSearchInput"]';
+export const GIF_CATEGORIES = '.perchoir-gifs';
 export const sidebarBlock = (kind: SidebarBlockKind): string =>
     `[data-perchoir-block="${kind}"]`;
